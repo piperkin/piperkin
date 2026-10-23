@@ -7,5 +7,4 @@ Docs website for **Piperkin**, home of **Byte**, a desktop pet that's the friend
 
 This repository holds only the documentation site (`docs/`, served by GitHub Pages).
 
-> Piperkin works with Pi, the open-source coding agent. Pi is a trademark of Earendil Inc.;
-> Piperkin is an independent project, not affiliated with or endorsed by Earendil.
+> Piperkin is an independent project and isn't affiliated with the makers of pi.

@@ -104,3 +104,7 @@ details[open] summary{margin-bottom:.4rem}
 .swatch{display:flex;align-items:center;gap:.5rem;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:.3rem .8rem .3rem .3rem;font-size:.88rem}
 .swatch i{width:26px;height:26px;border-radius:50%;display:inline-block;border:1px solid var(--border)}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;margin:1rem 0}
+.shots figure{margin:0}
+.shots figcaption,figure figcaption{font-size:.9rem}
