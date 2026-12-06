@@ -1,45 +1,68 @@
 # Screenshot manifest
 
-Testing Guide screenshots. Filled ones are real app renders (macOS 14+, sample data, personal details blurred), saved as WebP without metadata.
-Slots marked "coming soon" still show a captioned placeholder (`<!-- SCREENSHOT: name -->`) in `docs/testing.html`.
-Real app screenshots only (no mock-ups). Scrub before committing: no Tailscale IPs, hostnames, usernames, emails, home paths or tokens; strip EXIF.
+Checked against Piperkin 0.1.0 (private app commit `7055da2b`, 5 Dec 2026).
 
-| File | Page | Shows | Status |
+The WebP files in this folder are real classic-chat renders (sidebar **Threads**, **New thread**, branch button, no cpu model menu). The default UI is durable conversations. Leave the files in place: classic mode (`chatBackend classic`) still has those screens. Do not treat them as pictures of the default app.
+
+New shots: real app only, no mock-ups. Scrub before committing: no Tailscale or LAN addresses, hostnames, usernames, emails, home paths or tokens. Strip metadata. Mac chat captures in this set are about 1600×1200 WebP (the panel is 410×580 pt; these include the annotated window). Match that for Mac replacements. iPhone shots: native screenshot of the iOS 27 phone, PNG, portrait. Watch shots: native Apple Watch screenshot, PNG. Settings windows: 2× the Settings window (ideal size 680×640 pt, so about 1360×1280).
+
+| File | Page | What it shows now | Status |
 |---|---|---|---|
-| `overview.webp` | testing.html | The chat window: (1) threads, (2) folder chip, (3) session chip, (4) thinking, (5) branches, (6) new thread, (7) gear menu, (8) composer. | filled (real render, sample data) |
-| `perm.webp` | testing.html | A permission card on the Mac: Allow once, Always: <path>, Always allow write, Deny. | filled (real render, sample data) |
-| `perm-done.webp` | testing.html | After Allow once: the card shows “Allowed once” and Byte carries on. | filled (real render, sample data) |
-| `perm-risky.webp` | testing.html | A risky command (rm -rf): only Allow once and Deny, with the “Risky actions always ask” note. | filled (real render, sample data) |
-| `new-thread.webp` | testing.html | A fresh thread: the folder chip can still be changed. | filled (real render, sample data) |
-| `new-thread-menu.webp` | testing.html | Right-click the ✎ new-thread button: New Thread in… and recent folders. | filled (real render, sample data) |
-| `folder-browser.webp` | testing.html | The folder browser: recent folders, the folder list, a path field with Go and Use. | filled (real render, sample data) |
-| `folder-typed.webp` | testing.html | Type a path → Go to look inside it, Use to choose it. | filled (real render, sample data) |
-| `folder-hub.webp` | testing.html | On the hub Mac the browser also offers Choose in Finder…. | filled (real render, sample data) |
-| `pwd.webp` | testing.html | “run pwd” answers with the thread's folder; the chip locks after the first message. | filled (real render, sample data) |
-| `slash.webp` | testing.html | Typing / shows templates, skills and extension commands. | filled (real render, sample data) |
-| `question.webp` | testing.html | An extension command asking a question: pick an option or type an answer. | filled (real render, sample data) |
-| `mention.webp` | testing.html | Typing @ shows matching files from the thread's folder. | filled (real render, sample data) |
-| `session-menu.webp` | testing.html | The session chip menu: context, usage, Compact now and auto-compaction. | filled (real render, sample data) |
-| `compaction.webp` | testing.html | After Compact now: “Compacted the context (168k → ~9.2k tokens)”. | filled (real render, sample data) |
-| `thinking.webp` | testing.html | The brain icon → Thinking (reasoning models only). | filled (real render, sample data) |
-| `thinking-levels.webp` | testing.html | Thinking levels: Off, Minimal, Low, Medium, High. | filled (real render, sample data) |
-| `thoughts.webp` | testing.html | A reply with its collapsible Thoughts block expanded. | filled (real render, sample data) |
-| `queue.webp` | testing.html | While Byte works: “Queued · read after this step” (steer) and “Queued · sends when the run is done” (follow-up), and the stop button. | filled (real render, sample data) |
-| `follow-up.webp` | testing.html | Send as follow-up (⌥↩). | filled (real render, sample data) |
-| `stopped.webp` | testing.html | After Stop: “Took back 2 queued messages; the text is back in the composer.” | filled (real render, sample data) |
-| `thread-menu.webp` | testing.html | Right-click a thread: Rename…, Branches…, Duplicate, Export as HTML…, Archive, Delete… | filled (real render, sample data) |
-| `archived-toast.webp` | testing.html | “Thread archived” with Undo, and Archived (1) in the Library. | filled (real render, sample data) |
-| `archived-open.webp` | testing.html | An archived thread: Unarchive, and ⋯ for more. | filled (real render, sample data) |
-| `delete-card.webp` | testing.html | The “Delete Thread?” confirmation, with “Also delete its 1 branch”. | filled (real render, sample data) |
-| `fork-menu.webp` | testing.html | Right-click the bubble's edge → Fork from here, Save as artifact, Copy. | filled (real render, sample data) |
-| `branches.webp` | testing.html | The Branches sheet: Fork buttons, “you are here”, threads forked from this one, and Duplicate thread. | filled (real render, sample data) |
-| `export.webp` | testing.html | Right-click the thread title → Export thread as HTML… | filled (real render, sample data) |
-| `gear.webp` | testing.html | The client gear menu: Reconnect, Change hub…, Forget hub, and MCP Servers… once connected. | filled (real render, sample data) |
-| `mcp.webp` | testing.html | The read-only MCP servers list, with “Restart pi to use this server's tools.” where needed. | filled (real render, sample data) |
-| `restart.webp` | testing.html | The ↻ button in the header while the hub can't be reached (on a client Mac it reconnects). | filled (real render, sample data) |
-| `iphone-permission-card.png` | testing.html | The same permission card on the iPhone. (screenshot coming soon) | coming soon |
-| `intel-folder-waiting-permission.png` | testing.html | The client's folder browser while the hub's macOS privacy prompt is up: the “Waiting for permission” note. (screenshot coming soon) | coming soon |
-| `iphone-new-thread-in.png` | testing.html | iPhone: hold ✎ for New thread in… (screenshot coming soon) | coming soon |
-| `iphone-swipe-archive.png` | testing.html | iPhone: swipe left → Archive. (screenshot coming soon) | coming soon |
-| `mac-export-html.png` | testing.html | The save panel and the exported page. (screenshot coming soon) | coming soon |
-| `iphone-siri-shortcuts.png` | testing.html | iPhone ⋯ → Siri & Shortcuts settings. (screenshot coming soon) | coming soon |
+| `overview.webp` | testing.html | Classic chat: Threads, New thread, branch button, no model menu, “this thread's folder”. | outdated — durable sidebar says Conversations; header is ✎, brain, cpu, gear; no branch button |
+| `perm.webp` | testing.html | Permission card buttons, inside classic chrome. | card likely still right; chrome outdated |
+| `perm-done.webp` | testing.html | “Allowed once”, classic chrome. | card likely still right; chrome outdated |
+| `perm-risky.webp` | testing.html | Risky card, Allow once / Deny, classic chrome. | card likely still right; chrome outdated |
+| `new-thread.webp` | testing.html | Fresh classic thread, editable folder chip. | outdated labels (conversation) |
+| `new-thread-menu.webp` | testing.html | Classic “New Thread in…”. | outdated — label is New Conversation in…, plus Import pi session… |
+| `folder-browser.webp` | testing.html | Folder browser: recents, list, Go, Use. | likely still the browser; chrome outdated |
+| `folder-typed.webp` | testing.html | Typed path, Go and Use. | likely still the browser; chrome outdated |
+| `folder-hub.webp` | testing.html | Hub browser with Choose in Finder…. | likely still true on the hub; chrome outdated |
+| `pwd.webp` | testing.html | pwd reply saying “this thread's folder”; chip locked. | wording outdated |
+| `slash.webp` | testing.html | Slash menu: templates, skills, extension commands. | classic only — durable `slashCommands` is empty |
+| `question.webp` | testing.html | Extension question card. | classic only — durable `answerQuestion` / `answerInput` are empty |
+| `mention.webp` | testing.html | @ file list. | classic only — durable mention list is empty |
+| `session-menu.webp` | testing.html | Session menu with auto-compact. | outdated — durable info doesn’t pass auto-compact or queue modes |
+| `compaction.webp` | testing.html | “Compacted the context (168k → ~9.2k tokens)”. | chrome outdated; note text not re-checked on the Host |
+| `thinking.webp` | testing.html | Brain opens a Thinking submenu. | outdated — menu is flat |
+| `thinking-levels.webp` | testing.html | Off, Minimal, Low, Medium, High. | outdated — durable also passes `xhigh`, plus show/hide toggles |
+| `thoughts.webp` | testing.html | Expanded Thoughts block, classic chrome. | chrome outdated |
+| `queue.webp` | testing.html | Steer and follow-up queue tags, stop button. | tags not re-checked on durable; chrome outdated |
+| `follow-up.webp` | testing.html | Send as follow-up (⌥↩). | chrome outdated |
+| `stopped.webp` | testing.html | “Took back 2 queued messages…”. | classic only — durable `restoreQueued()` is empty |
+| `thread-menu.webp` | testing.html | Rename, Branches, Duplicate, Export, Archive, Delete. | classic only for Archive, Branches, Export |
+| `archived-toast.webp` | testing.html | Thread archived · Undo. | classic only |
+| `archived-open.webp` | testing.html | Unarchive on an archived thread. | classic only |
+| `delete-card.webp` | testing.html | Delete Thread? plus a branch checkbox. | outdated — durable says Delete Conversation? and has no branches |
+| `fork-menu.webp` | testing.html | Fork from here. | classic only |
+| `branches.webp` | testing.html | Branches sheet. | classic only |
+| `export.webp` | testing.html | Export thread as HTML from the title. | classic only |
+| `gear.webp` | testing.html | Reconnect, Change hub…, Forget hub, MCP Servers…. | outdated for the default client — durable menu is Settings…, Reconnect, Change hub…, MCP Servers… (no Forget hub) |
+| `mcp.webp` | testing.html | Read-only MCP list. | list idea still true; hub location is Settings → Durable, not General |
+| `restart.webp` | testing.html | ↻ while the hub can’t be reached. | help text on the durable hub is “Try again” (restarts the Host), not “Restart pi” |
+
+## Missing (no file yet)
+
+Placeholders already in `testing.html` are listed first. The rest are screens the current default UI needs and does not have.
+
+| Suggested file | Device | Screen / state | Suggested size |
+|---|---|---|---|
+| `iphone-permission-card.png` | iPhone, iOS 27 | Same permission card as the Mac: Allow once, Always, Always allow, Deny, on a durable conversation | native portrait PNG |
+| `intel-folder-waiting-permission.png` | Intel Mac, macOS 12 | Client folder browser while the hub’s TCC prompt is up, waiting-for-permission note, personal names scrubbed | ~1600×1200 WebP |
+| `iphone-new-conversation-in.png` | iPhone, iOS 27 | ✎ menu open: New conversation and New conversation in… (replaces the old “hold ✎” story). Keep the placeholder id `iphone-new-thread-in.png` until the file exists, or add this name and point the page at it | native portrait PNG |
+| `iphone-swipe-delete.png` | iPhone, iOS 27 | Conversations list, red Delete revealed. The old placeholder `iphone-swipe-archive.png` described Archive, which durable does not offer | native portrait PNG |
+| `mac-export-html.png` | Mac hub, classic mode only | Save panel and the exported HTML page. Not a default-chat shot | ~1600×1200 WebP |
+| `iphone-siri-shortcuts.png` | iPhone, iOS 27 | ⋯ → Siri & Shortcuts submenu: Allow Siri & Shortcuts, and Let Siri send messages to Byte | native portrait PNG |
+| `mac-durable-overview.webp` | Apple Silicon hub, macOS 14+ | Durable chat: Conversations tab, folder chip, session chip, ✎, brain, cpu model menu, gear (opens Settings), composer. No branch button. Sample data, paths blurred | ~1600×1200 WebP |
+| `mac-durable-model-menu.webp` | Apple Silicon hub | Cpu menu: providers as submenus, current model, “pet’s model for new conversations”, Refresh models | ~1600×1200 WebP |
+| `mac-durable-thinking.webp` | Apple Silicon hub | Flat brain menu: off through xhigh, and the two “show in chat” toggles | ~1600×1200 WebP |
+| `mac-code-card.webp` | Apple Silicon hub | A Bash code card: language label, copy, copy-and-open-Terminal, nothing running | ~1600×1200 WebP |
+| `mac-file-link.webp` | Apple Silicon hub | An assistant path that exists, shown as a link, after a click would open it | ~1600×1200 WebP |
+| `mac-delete-conversation.webp` | Apple Silicon hub | Delete Conversation? saying it will be deleted from every device. No Archive, no branch checkbox | ~1600×1200 WebP |
+| `mac-durable-gear-client.webp` | Intel Mac, macOS 12 | Gear menu: Settings…, Reconnect, Change hub…, MCP Servers…. No Forget hub | ~1600×1200 WebP |
+| `mac-settings-remote.webp` | Apple Silicon hub | Settings → iPhone & Watch: the connect toggle, HTTPS, Listen on (localhost vs 0.0.0.0), port 8790, pairing code. No tokens or IPs | ~1360×1280 PNG or WebP |
+| `mac-settings-durable-network.webp` | Apple Silicon hub | Settings → Durable → Network: This Mac only, Tailscale only, Private networks, Custom address. No addresses | ~1360×1280 PNG or WebP |
+| `mac-settings-agents-wobble.webp` | Apple Silicon hub | Settings → Agents → Edit, Wobble slider at 0 and one higher value | ~1360×1280 PNG or WebP |
+| `iphone-durable-chat.png` | iPhone, iOS 27 | Durable conversation, header with ✎, brain, ⋯ | native portrait PNG |
+| `iphone-code-card.png` | iPhone, iOS 27 | A code card with the language and copy | native portrait PNG |
+| `watch-reply.png` | Apple Watch | Last reply visible, plus a permission card if one is waiting | native Watch PNG |
+| `watch-dictate.png` | Apple Watch | Dictation / quick reply ready to send | native Watch PNG |

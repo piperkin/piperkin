@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FAQ · Piperkin</title>
-<meta name="description" content="Piperkin FAQ and troubleshooting: privacy prompts, Keychain Always Allow, signing, connections.">
+<meta name="description" content="Piperkin FAQ: privacy prompts, pairing, durable chats, classic mode, signing, version 0.1.0.">
 <meta name="theme-color" content="#8F57F7">
 <meta property="og:title" content="FAQ · Piperkin">
-<meta property="og:description" content="Piperkin FAQ and troubleshooting: privacy prompts, Keychain Always Allow, signing, connections.">
+<meta property="og:description" content="Piperkin FAQ: privacy prompts, pairing, durable chats, classic mode, signing, version 0.1.0.">
 <meta property="og:image" content="https://piperkin.github.io/piperkin/assets/img/icon/v4-icon-512.png">
 <link rel="icon" type="image/png" href="assets/img/favicon-64.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -25,53 +25,69 @@
 <main id="main">
 
 <h1>FAQ &amp; troubleshooting</h1>
+<p class="lead">Piperkin 0.1.0. The chat you open from Byte is a durable conversation unless you opted into classic mode.</p>
+
 <h2 id="tcc">macOS privacy prompts on the hub</h2>
 <details open><summary>Another device says “Waiting for permission on &lt;hub&gt;”</summary>
-<p>macOS on the hub Mac is showing a privacy prompt (Transparency, Consent &amp; Control) because Piperkin tried to look inside a protected folder, such as Documents, Desktop or Downloads, for a folder listing. Go to the hub and click <b>Allow</b>. The real listing follows automatically.</p>
-<p>To stop the prompts for good, turn on Piperkin in <b>System Settings → Privacy &amp; Security → Full Disk Access</b> (or <b>Files and Folders</b>) on the hub.</p></details>
+<p>macOS on the hub is showing a privacy prompt because Piperkin tried to look inside a protected folder, such as Documents, Desktop or Downloads. Go to the hub and click <b>Allow</b>. The listing follows.</p>
+<p>To stop the prompts, turn on Piperkin in <b>System Settings → Privacy &amp; Security → Full Disk Access</b> (or <b>Files and Folders</b>) on the hub.</p></details>
 <details><summary>“macOS didn't let Piperkin look inside this folder”</summary>
-<p>Same cause: the hub doesn't have access to that folder yet. Grant access as above. You can still choose the folder with <b>Use</b>.</p></details>
+<p>Same cause. Grant access as above. You can still choose the folder with <b>Use</b>.</p></details>
 <details><summary>I granted access, but it asks again after every update</summary>
-<p>macOS ties privacy grants to the app's code signature. Builds signed with a stable identity keep their grants. Ad-hoc signed builds look like a new app every time, so macOS asks again. See <a href="#signing">Signing</a>.</p></details>
+<p>macOS ties privacy grants to the app’s code signature. Builds signed with a stable development identity keep their grants. Ad-hoc signed builds look like a new app every time. See <a href="#signing">Signing</a>.</p></details>
 
 <h2 id="keychain">Keychain “Always Allow”</h2>
 <details open><summary>The client on my other Mac is blank and won't connect</summary>
-<p>On first launch after an install, macOS asks whether Piperkin may use its saved Keychain item (the pairing). The dialog may be hidden behind other windows. Enter that Mac's login password and click <b>Always Allow</b>. Until then the client waits and shows nothing.</p></details>
+<p>After an install, macOS may ask whether Piperkin may use its saved Keychain item (the pairing). The dialog can sit behind other windows. Enter that Mac’s login password and click <b>Always Allow</b>. Until then the client waits and shows nothing.</p></details>
 <details><summary>Why does it ask again after every reinstall?</summary>
-<p>An ad-hoc signed build is a “different app” to the Keychain each time. A stable signing identity stops this.</p></details>
+<p>An ad-hoc signed build is a different app to the Keychain each time. A stable development identity stops this. Mac builds look up a valid Apple Development identity by name and fall back to ad-hoc signing when none is available.</p></details>
 
 <h2 id="signing">Signing</h2>
 <details open><summary>Ad-hoc vs a stable signature</summary>
-<p>The Mac apps are signed with a stable development identity when one is available, so Full Disk Access, folder access and Keychain “Always Allow” survive rebuilds. Without one, builds fall back to ad-hoc signing: they still work, but expect the privacy and Keychain prompts again after each update.</p></details>
+<p>The Mac apps are signed with a stable development identity when one is available, so Full Disk Access, folder access and Keychain “Always Allow” survive rebuilds. Without one, builds fall back to ad-hoc signing.</p></details>
 <details><summary>The iPhone app won't install from Xcode</summary>
-<p>Check that a development team is set for signing (Xcode → Settings → Accounts), the phone is unlocked and trusts the Mac, and Developer Mode is on.</p></details>
+<p>Check that a development team is set (Xcode → Settings → Accounts), the phone is unlocked and trusts the Mac, and Developer Mode is on. The scheme is <b>Piperkin iOS</b>. It embeds the Watch app. The deployment target is iOS 17; the phone in use runs iOS 27.</p></details>
 
-<h2>Connections</h2>
-<details><summary>My iPhone or other Mac can't reach the hub</summary>
-<p>Check that Tailscale is up on both devices and that the hub's <b>Settings → iPhone &amp; Watch → “Let my iPhone and Watch connect over Tailscale”</b> is on. The hub only listens on its Tailscale address, never on all interfaces.</p></details>
+<h2 id="connections">Connections</h2>
+<details open><summary>My iPhone or other Mac can't reach the hub</summary>
+<p>On the hub, <b>Settings → iPhone &amp; Watch → Let my iPhone, Watch and other Macs connect</b> must be on. <b>Listen on</b> is either <b>This Mac only (localhost)</b> or <b>All networks (0.0.0.0)</b>. Localhost is only reachable on that Mac. All networks includes LAN and VPN addresses, including a Tailscale address when Tailscale is up. The hub does not listen on the tailnet alone anymore; older installs are migrated to all networks.</p>
+<p>If you turned on <b>Use HTTPS</b>, pair again from the new code. The link pins the certificate.</p>
+<p>Durable chats also need Piperkin Host running (<b>Settings → Durable</b>). Clients usually reach those chats through this same remote pairing. The Host’s own <b>Network</b> picker (<b>This Mac only</b>, <b>Tailscale only</b>, <b>Private networks</b>, <b>Custom address</b>) is for the Host process on port 4791, which never binds <code>0.0.0.0</code>.</p></details>
 <details><summary>The Watch doesn't show anything</summary>
-<p>On the iPhone: ⋯ → <b>Send pairing to Watch</b>.</p></details>
+<p>On the iPhone: ⋯ → <b>Send pairing to Watch</b>. The Watch app is installed with the iPhone app and talks through the iPhone.</p></details>
 <details><summary>I made a new pairing token and now nothing connects</summary>
-<p><b>New token</b> unpairs every device. Pair them again with <b>Show pairing code</b>.</p></details>
+<p><b>New token</b> unpairs every device that used the shared code. Pair them again with <b>Show pairing code</b>. Per-device tokens, under <b>Paired devices</b>, can be revoked one at a time. HTTPS and HTTP keep separate pairings.</p></details>
+
+<h2 id="classic">Durable chats and the older classic chat</h2>
+<details open><summary>Where are Archive, branches, slash commands and Export?</summary>
+<p>They belong to classic Pi-over-RPC threads. The default chat does not offer them. Quit Piperkin, run <code>defaults write com.casey.Piperkin.mac chatBackend classic</code>, and open it again. There is no control for this in Settings. Remove that default, or set it to <code>durable</code>, to go back.</p></details>
+<details><summary>Delete didn't put a session file in the Trash</summary>
+<p>On a durable conversation, Delete removes the conversation from every device. It does not move a Pi session file to the Trash, and it does not touch the working folder. The Trash behaviour is the classic chat.</p></details>
+<details><summary>Settings → General still talks about restarting Pi</summary>
+<p>The visible durable chat is driven by Piperkin Host. Use the session chip in the chat for <b>Compact now</b>, and the brain menu for thinking. The ↻ button in the header appears when the host isn’t connected; on the hub its help text is <b>Try again</b> and it restarts the host.</p></details>
 
 <h2>Byte</h2>
 <details><summary>Byte doesn't ripple when I drag him</summary>
-<p>Check that <b>Reduce Motion</b> is off (System Settings → Accessibility → Display). With Reduce Motion on, he only shows his shading and faces. The Watch has no ripple, just the tap hop.</p></details>
+<p>Check that <b>Reduce Motion</b> is off (System Settings → Accessibility → Display). With Reduce Motion on, the Metal shader skips the waves and the lean. The Watch has no ripple, just the tap hop. The Intel client on macOS 12 uses the lighter fallback, not the Metal shader.</p></details>
 <details><summary>I see two Bytes</summary>
 <p>There should only ever be one. Quit every running copy of Piperkin (older builds were called PiPet) and open it again.</p></details>
-<details><summary>The brain (thinking) icon is missing</summary>
-<p>It only appears for models that support reasoning.</p></details>
+<details><summary>The brain icon is missing</summary>
+<p>On the Mac it is in the chat header, after ✎. The durable chat passes off, minimal, low, medium, high and xhigh. The menu is not hidden when the model doesn’t reason. The iPhone also has a brain in the header; its rows come from the phone session’s info.</p></details>
 <details><summary>Byte didn't reply</summary>
-<p>Check <b>Settings → Model</b>, that <code>pi</code> works in Terminal, and, on the hub, the restart button (↻) in the chat header (on a client Mac ↻ only reconnects).</p></details>
+<p>Check that <code>pi</code> works in Terminal, and <b>Settings → Durable</b> for the host and which providers are signed in. Keys are entered in Pi, not in Piperkin.</p></details>
+
+<h2 id="version">Version</h2>
+<details open><summary>Which version is this?</summary>
+<p>Marketing version <b>0.1.0</b>. The iPhone target’s build number is <b>4</b> (the TestFlight build from 22 Nov 2026). The Mac hub’s <code>Info.plist</code> hard-codes bundle version <b>1</b>, so About on the Mac can show 0.1.0 (1) while the iPhone shows 0.1.0 (4).</p></details>
 
 <h2>Safety</h2>
 <details><summary>Can Siri approve a permission?</summary><p>Never. Tool calls from a Siri request wait for a card on your devices.</p></details>
-<details><summary>Does Delete… remove my project files?</summary><p>No. It moves only the thread's pi session file to the macOS Trash. Your working folder and saved artifacts are never touched.</p></details>
-<details><summary>Why can't I run <code>!command</code>?</summary><p>pi runs those outside the permission gate, and Piperkin never bypasses the gate. Ask Byte to run it, and approve the card.</p></details>
+<details><summary>Does Delete remove my project files?</summary><p>No. Durable delete removes the conversation from your devices. Classic delete moves only that thread’s Pi session file to the macOS Trash. The working folder and saved artifacts stay.</p></details>
+<details><summary>Why can't I run <code>!command</code>?</summary><p>The chat doesn’t offer Pi’s composer bang-command. Ask Byte to run it, and approve the card.</p></details>
 
 </main>
 <footer class="site-footer"><div class="bar">
-<p>Piperkin is an independent project and isn't affiliated with the makers of pi.</p>
+<p>Piperkin works with Pi, the open-source coding agent. Pi is a trademark of Earendil Inc.; Piperkin is an independent project, not affiliated with or endorsed by Earendil.</p>
 <p>Docs for Piperkin · <a href="https://github.com/piperkin/piperkin">GitHub</a> · Made with 💜 and a lot of jelly physics.</p>
 </div></footer>
 <dialog class="lightbox" id="lightbox"><img src="data:," alt=""><p></p></dialog>
